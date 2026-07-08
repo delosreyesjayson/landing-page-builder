@@ -1,0 +1,53 @@
+"use client"
+
+import { X, GripVertical, Plus, Trash2 } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { Block } from "@/types/block"
+import { HeaderProps } from "@/types/block"
+import { FormRenderer } from "../forms/FormRenderer"
+
+interface RightSidebarProps {
+  selectedBlock: Block | undefined
+  onUpdate: (id: string, content: HeaderProps) => void
+}
+
+export function RightSidebar({ selectedBlock, onUpdate }: RightSidebarProps) {
+  // Guard clause - show empty state if no block is selected
+  if (!selectedBlock) {
+    return (
+      <div className="flex h-screen w-80 shrink-0 flex-col border-l border-gray-200 bg-white">
+        <div className="flex flex-1 items-center justify-center p-4 text-gray-500">
+          Select a block to edit its settings
+        </div>
+      </div>
+    )
+  }
+
+  // Safe type converter
+  const getContent = (): HeaderProps => {
+    if (
+      typeof selectedBlock.content === "object" &&
+      selectedBlock.content !== null
+    ) {
+      return selectedBlock.content as unknown as HeaderProps
+    }
+    return {}
+  }
+
+  const currentContent = getContent()
+
+  // Handle field changes
+  const handleChange = (fieldName: string, value: string) => {
+    const updatedContent = {
+      ...currentContent,
+      [fieldName]: value,
+    }
+    onUpdate(selectedBlock.id, updatedContent)
+  }
+
+  return (
+    <div className="flex h-screen w-80 shrink-0 flex-col border-l border-gray-200 bg-white">
+      <FormRenderer selectedBlock={selectedBlock} onUpdate={onUpdate} />
+    </div>
+  )
+}

@@ -1,0 +1,29 @@
+/* styles/role-tokens.css */
+:root {
+  /* ── CTA / Buttons ─────────────────────────── */
+  --color-cta-bg: var(--theme-primary);
+  --color-cta-text: var(--theme-surface);
+  --color-cta-hover: var(--theme-accent);
+
+  /* ── Links ─────────────────────────────────── */
+  --color-link: var(--theme-accent);
+  --color-link-hover: var(--theme-primary);
+
+  /* ── Sections ───────────────────────────────── */
+  --color-section-bg: var(--theme-bg-light);
+  --color-section-alt-bg: var(--theme-bg-dark);
+  --color-section-surface: var(--theme-surface);
+
+  /* ── Text ───────────────────────────────────── */
+  --color-heading: var(--theme-text-primary);
+  --color-body: var(--theme-text-muted);
+
+  /* ── Nav ────────────────────────────────────── */
+  --color-nav-bg: var(--theme-surface);
+  --color-nav-link: var(--theme-text-primary);
+  --color-nav-link-hover: var(--theme-accent);
+
+  /* ── Typography ─────────────────────────────── */
+  --font-body: var(--theme-body-font), sans-serif;
+  --font-heading: var(--theme-heading-font), sans-serif;
+}

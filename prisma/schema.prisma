@@ -1,0 +1,84 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Status {
+  DRAFT
+  PUBLISHED
+  UNPUBLISHED
+}
+
+model User {
+  id           String         @id @default(uuid())
+  googleId     String         @unique
+  email        String         @unique
+  name         String
+  avatar_url   String?
+  image        String?
+  projects     Project[]      @relation("CreatedBy")
+  projectAsset ProjectAsset[]
+  projectLocks ProjectLock[] // A user can have multiple project locks
+  createdAt    DateTime       @default(now())
+}
+
+model Project {
+  id                String         @id @default(uuid()) @map("id")
+  name              String
+  status            Status?
+  theme             Json?
+  google_sheet_id   String?
+  deployment_url    String?
+  custom_domain     String?
+  createdById       String
+  created_by        User?          @relation("CreatedBy", fields: [createdById], references: [googleId])
+  projectBlock      ProjectBlock[]
+  projectLock       ProjectLock?
+  projectAsset      ProjectAsset[]
+  avatar_url        String?
+  createdAt         DateTime       @default(now())
+  updated_at        DateTime       @updatedAt
+  last_published_at DateTime?
+
+  @@index([createdById])
+}
+
+model ProjectBlock {
+  id                String    @id @default(uuid())
+  project_id        String
+  project           Project   @relation(fields: [project_id], references: [id])
+  block_type        String
+  position          Int
+  content           Json?
+  createdAt         DateTime  @default(now())
+  updated_at        DateTime  @updatedAt
+  last_published_at DateTime?
+}
+
+model ProjectLock {
+  project_id        String    @id @map("project_id")
+  user_id           String    @map("user_id") // Assuming user IDs are strings (UUIDs)
+  project           Project   @relation(fields: [project_id], references: [id])
+  user              User      @relation(fields: [user_id], references: [googleId])
+  last_heartbeat_at DateTime?
+}
+
+model ProjectAsset {
+  id          String   @id @default(uuid())
+  project_id  String
+  project     Project  @relation(fields: [project_id], references: [id])
+  spaces_key  String
+  public_url  String
+  uploaded_by String
+  user        User     @relation(fields: [uploaded_by], references: [googleId])
+  uploaded_at DateTime @default(now())
+}

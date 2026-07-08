@@ -1,0 +1,66 @@
+// ---------------------------------------------------------------------------
+// Shared primitives
+// ---------------------------------------------------------------------------
+
+export type BlockType = "header" | "footer" | "splitWithForm"
+
+/** Reusable nav link shape — used by both HeaderProps and FooterProps */
+export type NavLink = {
+  id?: string
+  label?: string
+  url?: string
+  target?: string
+}
+
+export type Cta = {
+  label?: string
+  url?: string
+}
+
+// ---------------------------------------------------------------------------
+// Block content props
+// ---------------------------------------------------------------------------
+
+export type HeaderProps = {
+  logoText?: string
+  navLinks?: NavLink[]
+  cta?: Cta
+  sticky?: boolean
+}
+
+export type FooterProps = {
+  logoText?: string
+  navLinks?: NavLink[]
+  cta?: Cta
+  // TODO: confirm whether footer needs a sticky option
+}
+
+// TODO: define real content shape when this block is built out
+export type SplitWithFormProps = Record<string, unknown>
+
+// ---------------------------------------------------------------------------
+// Block interfaces
+// ---------------------------------------------------------------------------
+
+export interface BaseBlock {
+  id: string
+  type: BlockType
+  position: number
+}
+
+export interface HeaderBlock extends BaseBlock {
+  type: "header"
+  content: HeaderProps
+}
+
+export interface FooterBlock extends BaseBlock {
+  type: "footer"
+  content: FooterProps
+}
+
+export interface SplitWithFormBlock extends BaseBlock {
+  type: "splitWithForm"
+  content: SplitWithFormProps
+}
+
+export type Block = HeaderBlock | FooterBlock | SplitWithFormBlock
